@@ -1,0 +1,51 @@
+# Task 4 – Firewall Configuration on Windows
+
+Objective:
+Configure and test basic firewall rules to block insecure traffic (Telnet) and allow secure traffic (SSH) using Windows Defender Firewall.
+
+Tools Used:
+- Windows 11
+- Windows Defender Firewall with Advanced Security
+- Command Prompt
+
+Steps Performed:
+
+1. Opened Windows Firewall
+Accessed via wf.msc or Control Panel. Verified that the firewall was active.
+
+2. Viewed Existing Inbound Rules
+Opened the Inbound Rules tab and reviewed current rules. Took a screenshot of visible entries.
+
+3. Blocked Port 23 (Telnet)
+Created a new Inbound Rule to block TCP traffic on port 23, which is used by the insecure Telnet protocol.
+
+4. Tested the Blocked Port
+Attempted to run: telnet localhost 23
+Result: Telnet is not installed (by default), confirming the port is not accessible.
+
+5. Allowed Port 22 (SSH)
+Created a new Inbound Rule to allow TCP traffic on port 22. SSH is a secure alternative to Telnet.
+
+6. Removed Telnet Block Rule
+Deleted the Inbound Rule for Port 23 to return the firewall to its original state.
+
+Why I Allowed Port 22 (SSH):
+After blocking Port 23 (Telnet), which is insecure due to plain-text communication, I added a rule to allow Port 22 (SSH). SSH is a secure protocol used for encrypted remote access. This demonstrates awareness of secure alternatives.
+
+Telnet (Port 23) – Blocked  
+SSH (Port 22) – Allowed
+
+Screenshots:
+- Firewall window showing status
+- Inbound Rules list
+- Block Telnet rule
+- Telnet command in CMD
+- Allow SSH rule
+- View after deleting Telnet rule
+
+Repo Contents:
+- README.md (this file)
+- Screenshots folder
+
+Outcome:
+Gained hands-on experience with basic firewall rule configuration using the Windows Defender Firewall. Learned how to block insecure ports and allow secure traffic using port filtering.
